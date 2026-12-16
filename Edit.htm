@@ -1,0 +1,152 @@
+<?php
+include "data.php";
+
+session_start();
+if (!isset($_SESSION['roll']))
+{
+    die("No roll number set in session.");
+}
+$roll = $_SESSION['roll'];
+$result = mysqli_query($conn, "SELECT * FROM information WHERE roll=$roll");
+$row = mysqli_fetch_assoc($result);
+?>
+
+
+
+<html>
+
+   <head>
+	<title>Update Form</title>
+	<link rel="stylesheet" href="Style.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+   </head>
+	
+   <body>
+	
+	<h1 style="margin-bottom:0">Update Registration Form</h1>
+	<form method=post action="">
+	
+	<div id='A'>
+	   <div>
+		
+		<p><label>Name: </label>
+		<input type=text name=name value="<?php echo $row['name'];?>"></p>
+		
+		<p><label>Roll: </label>
+		<input type=text name=roll value="<?php echo $row['roll'];?>"></p>
+		
+		<p><lable> Department: </lable>
+		<input type=text name=department value="<?php echo $row['department'];?>"></p>
+	
+		<p><lable> Date of Birth: </lable>
+		<input type=date name=bdate value="<?php echo $row['bdate'];?>"></p>
+		
+	   </div>
+	
+	   <div>
+		
+		<p><lable> E-mail: </lable>
+		<input type=email name=email value="<?php echo $row['email'];?>"></p>
+
+		<p><lable> Phone: </lable>
+		<input type=number name=phone value="<?php echo '0'. $row['phone'];?>"></p>
+		
+		<p><div class=contain><div class=inner1><lable> Gender: </lable></div><div class=inner2>
+		<input type=radio name=gender value=Male>Male
+		<input type=radio name=gender value=Female>Female
+		<input type=radio name=gender value=Others>Others</div></div></p>
+	
+		<p><div class=contain><div class=inner1><lable> Country: </lable></div><div class=inner2>
+
+		<select name=country>
+		   <option value=None>--Select Your Country--</option>
+		   <optgroup label=Asia>
+			<option value=Afganistan>Afganistan</option>
+			<option value=Bangladesh>Bangladesh</option>
+			<option value=Bhutan>Bhutan</option>
+			<option value=Nepal>Nepal</option>
+			<option value=Jordan>Jordan</option>
+			<option value=Pakistan>Pakistan</option>
+			<option value='Sri Lanka'>Sri Lanka</option>
+		   </optgroup>
+
+		   <optgroup label=Europe>
+			<option value=Croatia> Croatia </option>
+			<option value=Denmark> Denmark </option>
+			<option value=Iceland> Iceland </option>
+			<option value=Hungary> Hungary </option>
+			<option value=Finland> Finland </option>
+		   </optgroup>
+
+		   <optgroup label=Africa>
+			<option value=Egypt> Egypt </option>
+			<option value=Ghana> Ghana </option>
+			<option value=Kenya> Kenya </option>
+			<option value=Morocco>Morocco</option>
+			<option value=Namibia>Namibia</option>
+			<option value=Rwanda>Rwanda</option>
+			<option value=Tangania>Tangania</option>
+			<option value=Uganda>Uganda</option>
+		   </optgroup>
+		</select></div></div></p>
+	
+	   </div>
+		
+	</div>
+	
+	<div id='B'>
+	
+	   <p style='text-align:center'><lable> Address: </lable><br>
+	   <textarea name=address rows=5 cols=50>
+	   <?php echo $row['address'];?></textarea></p><br>
+	
+	</div>
+	
+	<div id='C'>
+	   <div class=button><p><input type="reset" value="Reset"></p></div>
+	   <div class=button><p><input type="submit" name="update" value="Update"></p></div>
+	</div>
+	
+	</form>
+	
+   </body>
+
+</html>
+
+<?php
+if (isset($_POST['update'])) {
+    $prev_roll  = $_SESSION['roll'];
+    $name  = $_POST['name'];
+    $new_roll = $_POST['roll'];
+    $department = $_POST['department'];
+    $bdate = $_POST['bdate'];
+    $email = $_POST['email'];
+    $phone   = $_POST['phone'];
+    $gender = $_POST['gender'];
+    $country = $_POST['country'];
+    $address = $_POST['address'];
+
+/* Here we can also write:
+ 
+    $bdate = mysqli_real_escape_string($conn, $_POST['bdate']); 
+    $email = mysqli_real_escape_string($conn, $_POST['email']);
+*/
+
+    $sql = "UPDATE information SET
+            name='$name',
+            roll='$new_roll',
+            department='$department',
+            bdate='$bdate',
+            email='$email',
+            phone='$phone',
+            gender='$gender',
+            country='$country',
+            address='$address'
+            WHERE roll=$prev_roll";
+
+    if (mysqli_query($conn, $sql)) {
+	$_SESSION['roll'] = $new_roll;
+        header("Location: Dashboard.php");
+    }
+}
+?>

@@ -1,0 +1,80 @@
+<?php
+include "data.php";
+session_start();
+
+if(isset($_POST['submit']))
+{
+$roll = $_POST['roll'];
+$_SESSION['roll'] = $roll; }
+
+else {
+$roll=$_SESSION['roll'];
+}
+
+$result = mysqli_query($conn, "SELECT * FROM information WHERE roll=$roll");
+?>
+
+<html>
+
+   <head>
+
+	<title>Project</title>
+	<link rel="stylesheet" href="Da-Style.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   </head>
+
+   <body>
+
+	<div id=header>
+	   <div><a class=a1 href="index.htm">Home</a></div>
+	   <div><a class=a1 href="Faculty.htm">Faculty</a></div>
+	   <div><a class=a1 href="Admission.htm">Admission</a></div>
+	   <div><a class=a1 href="Contract.htm">Contract Us</a></div>
+	</div>
+
+	<div id=image>
+	</div><br>
+
+	<div id=profile>
+
+	   <table border="1" cellpadding="10" cellspacing="0">
+
+	<?php while ($row = mysqli_fetch_assoc($result)) { ?>
+	<tr>
+    	   <td><?php echo 'Name: '.$row['name']; ?></td>
+    	   <td><?php echo 'Roll: '.$row['roll']; ?></td>
+    	   <td><?php echo 'Department: '.$row['department']; ?></td>
+	</tr><tr>
+    	   <td><?php echo 'Date of Birth: '.$row['bdate']; ?></td>
+    	   <td><?php echo 'E-mail: '.$row['email']; ?></td>
+    	   <td><?php echo 'Phone: 0'.$row['phone']; ?></td>
+	</tr><tr>
+    	   <td><?php echo 'Gender: '.$row['gender']; ?></td>
+    	   <td><?php echo 'Country: '.$row['country']; ?></td>
+    	   <td><?php echo 'Address: '.$row['address']; ?></td>
+	</tr>
+	   </table><br>
+
+	<div id=action>
+
+	   <div class=box>
+	   <a class=a2 href="delete.php?roll=<?php echo $row['roll']; ?>"
+           onclick="return confirm('Are you sure?')"><h4>Delete</h4></a></div>
+
+	   <div class=box>
+	   <a class=a2 href="Edit.php"><h4>Edit</h4></a></div>
+
+	</div>
+	<?php } ?>
+
+	</div>
+
+	<div id=footer>
+	   <div>Powerd by: CIC of CSE Department and ICT Center, IU</div>
+	   <div>@ All rights reserved</div>
+	</div>
+
+   </body>
+
+</html>
