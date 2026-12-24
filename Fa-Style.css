@@ -97,16 +97,12 @@ margin-top:0px;
 padding-top:1rem;
 }
 
-@media screen and (min-width:380px)
+@media screen and (min-width:600px)
 {
-
 	.list {
 		display:flex;
 	}
-}
 
-@media screen and (min-width:600px)
-{
 	#footer {
 		display:flex;
 		justify-content:space-evenly;
